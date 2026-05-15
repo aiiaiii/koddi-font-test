@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KoddiUD OnGothic Bold 렌더링 테스트</title>
+  <style>
+    /* ── 그룹 1: 파일 출처/버전 ── */
+
+    @font-face {
+      font-family: "Koddi-Case1";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Regular.woff) format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case1";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Bold.woff) format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Koddi-Case2";
+      src: url(./fonts/KoddiUDOnGothic-Regular.woff) format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case2";
+      src: url(./fonts/KoddiUDOnGothic-Bold.woff) format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Koddi-Case3";
+      src: url(./fonts/KoddiUDOnGothic-Regular.woff2) format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case3";
+      src: url(./fonts/KoddiUDOnGothic-Bold.woff2) format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Koddi-Case4";
+      src: local("KoddiUD OnGothic"),
+           local("KoddiUDOnGothic-Regular"),
+           url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Regular.woff) format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case4";
+      src: local("KoddiUD OnGothic Bold"),
+           local("KoddiUDOnGothic-Bold"),
+           url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Bold.woff) format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    /* ── 그룹 2: CSS 렌더링 옵션 (파일은 케이스1과 동일) ── */
+
+    @font-face {
+      font-family: "Koddi-Case5";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Regular.woff) format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case5";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Bold.woff) format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Koddi-Case6";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Regular.woff) format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case6";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Bold.woff) format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Koddi-Case7";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Regular.woff) format("woff");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Koddi-Case7";
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/KoddiUDOnGothic-Bold.woff) format("woff");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    /* ── 공통 레이아웃 ── */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      padding: 40px 32px;
+      color: #111;
+    }
+
+    .page-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .group-label.g1 { background: #deeeff; color: #1a6cce; }
+    .group-label.g2 { background: #fdeedd; color: #b85000; }
+
+    .group-section { margin-bottom: 56px; }
+
+    .case-block {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .case-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: #333;
+      border-radius: 3px;
+      padding: 2px 7px;
+    }
+
+    .case-desc {
+      font-size: 12px;
+      color: #666;
+      font-family: monospace;
+    }
+
+    .sample-bold {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.25;
+      color: #000;
+      margin-bottom: 10px;
+    }
+
+    .sample-regular {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.56;
+      letter-spacing: -0.3px;
+      color: #333;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 48px 0;
+    }
+
+    /* ── 케이스별 폰트 적용 ── */
+
+    .case-1 .sample-bold,
+    .case-1 .sample-regular { font-family: "Koddi-Case1", sans-serif; }
+
+    .case-2 .sample-bold,
+    .case-2 .sample-regular { font-family: "Koddi-Case2", sans-serif; }
+
+    .case-3 .sample-bold,
+    .case-3 .sample-regular { font-family: "Koddi-Case3", sans-serif; }
+
+    .case-4 .sample-bold,
+    .case-4 .sample-regular { font-family: "Koddi-Case4", sans-serif; }
+
+    .case-5 .sample-bold,
+    .case-5 .sample-regular {
+      font-family: "Koddi-Case5", sans-serif;
+      font-synthesis: none;
+    }
+
+    .case-6 .sample-bold,
+    .case-6 .sample-regular {
+      font-family: "Koddi-Case6", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .case-7 .sample-bold,
+    .case-7 .sample-regular {
+      font-family: "Koddi-Case7", sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">KoddiUD OnGothic Bold 렌더링 테스트</p>
+  <p class="page-desc">
+    각 케이스에서 굵은 제목(700)과 본문(400)의 ㄹ·ㅎ·ㅁ 글자 모양을 확인해주세요.<br>
+    케이스 1이 기준(현재 서비스 상태)입니다.
+  </p>
+
+  <!-- 그룹 1 -->
+  <div class="group-section">
+    <span class="group-label g1">그룹 1 — 파일 출처 / 버전</span>
+
+    <div class="case-block case-1">
+      <div class="case-meta">
+        <span class="case-num">케이스 1</span>
+        <span class="case-desc">CDN woff — noonfonts CDN (현재 서비스 기준)</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+
+    <div class="case-block case-2">
+      <div class="case-meta">
+        <span class="case-num">케이스 2</span>
+        <span class="case-desc">공식 배포 woff — 직접 서빙 (fonts/KoddiUDOnGothic-Bold.woff)</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+
+    <div class="case-block case-3">
+      <div class="case-meta">
+        <span class="case-num">케이스 3</span>
+        <span class="case-desc">공식 배포 woff2 — 직접 서빙 (fonts/KoddiUDOnGothic-Bold.woff2)</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+
+    <div class="case-block case-4">
+      <div class="case-meta">
+        <span class="case-num">케이스 4</span>
+        <span class="case-desc">local() 우선 — 로컬 설치 폰트 우선, CDN fallback</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 그룹 2 -->
+  <div class="group-section">
+    <span class="group-label g2">그룹 2 — CSS 렌더링 옵션 (파일: CDN woff 동일)</span>
+
+    <div class="case-block case-5">
+      <div class="case-meta">
+        <span class="case-num">케이스 5</span>
+        <span class="case-desc">font-synthesis: none</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+
+    <div class="case-block case-6">
+      <div class="case-meta">
+        <span class="case-num">케이스 6</span>
+        <span class="case-desc">-webkit-font-smoothing: antialiased (Chrome 전용)</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+
+    <div class="case-block case-7">
+      <div class="case-meta">
+        <span class="case-num">케이스 7</span>
+        <span class="case-desc">text-rendering: optimizeLegibility</span>
+      </div>
+      <p class="sample-bold">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+      <p class="sample-regular">동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라만세</p>
+    </div>
+  </div>
+
+</body>
+</html>
